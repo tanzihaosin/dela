@@ -1,0 +1,32 @@
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair', serif;
+  --font-mono: 'Montserrat', sans-serif;
+  --color-primary: #95002a;
+  --color-secondary: #006a63;
+  --color-tertiary: #00524b;
+  --color-surface: #fff8f7;
+  --color-surface-container: #ffe9e9;
+  --color-text: #271718;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.container {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 1056px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
