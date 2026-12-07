@@ -9,11 +9,90 @@
     <link href="./main.css" rel="stylesheet" />
   </head>
   <body>
-    <div class="container">
-      <header>Header</header>
-      <main>Main</main>
-      <footer>Footer</footer>
-    </div>
+    <header class="header">
+      <div class="container">
+        <div class="header__logo">
+          <div class="header__logo-wrap">
+            <img class="header__logo-icon" src="./assets/svg/list.svg" alt="Dela" />
+          </div>
+          <span class="header__logo-text">Dela</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="container">
+        <div class="wrapper">
+          <div class="heading">
+            <div class="heading__overtitle">Личный планировщик</div>
+            <h2 class="heading__title">Мои задачи</h2>
+            <p class="heading__description">Записывайте дела и отмечайте сделанное.</p>
+          </div>
+          <div class="date">
+            <img class="date__icon" src="./assets/svg/calendar.svg" width="16" alt="Дата" />
+            <span>Понедельник ·</span>
+            <span>7 декабря</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <div class="new-task">
+              <h3 class="new-task__title">Новая задача</h3>
+              <form class="news-task__form">
+                <input
+                  class="news-task__input input"
+                  type="text"
+                  name="add-task"
+                  placeholder="Например, оплатить интернет"
+                />
+                <button class="primary-button" type="button">
+                  <img class="primary-button__icon" src="./assets/svg/plus.svg" alt="Plus" />
+                  <span class="primary-button__text">Добавить</span>
+                </button>
+              </form>
+            </div>
+            <div class="search">
+              <h4 class="search__title">Поиск</h4>
+              <form class="search__form">
+                <button class="search__form-button" type="button">
+                  <img class="search__form-button-icon" src="./assets/svg/search.svg" />
+                </button>
+                <input
+                  class="search__form-input"
+                  type="text"
+                  name="search-task"
+                  placeholder="Найти задачу"
+                />
+              </form>
+            </div>
+            <div class="filters">
+              <h4 class="filters__title">Статус</h4>
+              <div class="filters__wrap">
+                <button class="filters__button active" type="button">Все</button>
+                <button class="filters__button" type="button">Активные</button>
+                <button class="filters__button" type="button">Завершенные</button>
+              </div>
+            </div>
+          </div>
+          <div class="tasks">
+            <h2 class="tasks__title">Список задач</h2>
+            <div class="task__item">
+              <div>
+                <input id="task" class="task__checkbox" type="checkbox" />
+                <label class="task__label" for="task" />
+              </div>
+              <p class="task__text">Оплатить интернет</p>
+              <button class="task__delete" type="button">
+                <img src="./assets/svg/trash.svg" alt="Удалить" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer container">
+      <span class="footer__title">Dela</span>
+      <span class="footer__text">Личное пространство</span>
+    </footer>
     <script src="./main.js"></script>
   </body>
 </html>
