@@ -25,6 +25,24 @@ select {
   font: inherit;
 }
 
+input {
+  padding: 0;
+}
+
+button {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+button:focus-within {
+  outline: none;
+}
+
 h1,
 h2,
 h3,
