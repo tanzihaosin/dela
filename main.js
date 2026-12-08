@@ -2,12 +2,37 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   let tasks = JSON.parse(localStorage.getItem('todos')) || [];
+  let currentFilter = 'all';
+  let searchValue = '';
 
   const todoList = document.querySelector('#todo-list');
   const todoItem = document.querySelector('#todo-item');
   const todoInput = document.querySelector('#todo-input');
   const todoForm = document.querySelector('#todo-form');
   const searchForm = document.querySelector('#search-form');
+  const searchInput = document.querySelector('#search-input');
+  const filterButtons = document.querySelectorAll('.filters__button');
+
+  function addTapListener(element, callback) {
+    let startY = 0;
+
+    element.addEventListener(
+      'touchstart',
+      (event) => {
+        startY = event.touches[0].clientY;
+      },
+      { passive: true },
+    );
+
+    element.addEventListener('touchend', (event) => {
+      if (Math.abs(event.changedTouches[0].clientY - startY) > 10) return;
+
+      event.preventDefault();
+      callback();
+    });
+
+    element.addEventListener('click', callback);
+  }
 
   function createTodoItem(todo) {
     const li = todoItem.content.firstElementChild.cloneNode(true);
@@ -21,14 +46,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     checkbox.addEventListener('change', () => {
       todo.isComplete = checkbox.checked;
-      li.classList.toggle('complete', todo.isComplete);
       saveInStorage();
+      renderTodoList();
     });
 
-    deleteButton.addEventListener('click', () => {
-      deleteTodoItem(todo.id);
-      li.remove();
-    });
+    addTapListener(deleteButton, () => deleteTodoItem(todo.id));
 
     return li;
   }
@@ -37,10 +59,29 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('todos', JSON.stringify(tasks));
   }
 
+  // Задачи с учетом фильтра и поиска
+  function getFilteredTasks() {
+    return tasks.filter((todo) => {
+      const isMatchSearch = todo.title.toLowerCase().includes(searchValue);
+
+      if (currentFilter === 'active') return isMatchSearch && !todo.isComplete;
+      if (currentFilter === 'completed') return isMatchSearch && todo.isComplete;
+
+      return isMatchSearch;
+    });
+  }
+
+  // Отрисовка списка
+  function renderTodoList() {
+    todoList.innerHTML = '';
+    getFilteredTasks().forEach((todo) => todoList.append(createTodoItem(todo)));
+  }
+
   // Удаление задачи
   function deleteTodoItem(id) {
     tasks = tasks.filter((todo) => todo.id !== id);
     saveInStorage();
+    renderTodoList();
   }
 
   // Добавление задачи
@@ -56,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tasks.push(dataTodo);
     saveInStorage();
-    todoList.append(createTodoItem(dataTodo));
+    renderTodoList();
     todoInput.value = '';
     todoInput.focus();
   }
@@ -70,5 +111,21 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
   });
 
-  tasks.forEach((todo) => todoList.append(createTodoItem(todo)));
+  // Поиск
+  searchInput.addEventListener('input', () => {
+    searchValue = searchInput.value.trim().toLowerCase();
+    renderTodoList();
+  });
+
+  // Фильтры
+  filterButtons.forEach((button) => {
+    addTapListener(button, () => {
+      filterButtons.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      currentFilter = button.dataset.filter;
+      renderTodoList();
+    });
+  });
+
+  renderTodoList();
 });

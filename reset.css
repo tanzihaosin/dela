@@ -43,6 +43,11 @@ button:focus-within {
   outline: none;
 }
 
+button,
+label {
+  touch-action: manipulation;
+}
+
 h1,
 h2,
 h3,

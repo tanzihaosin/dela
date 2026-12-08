@@ -58,6 +58,7 @@
                   <img class="search__form-button-icon" src="./assets/svg/search.svg" />
                 </button>
                 <input
+                  id="search-input"
                   class="search__form-input"
                   type="text"
                   name="search-task"
@@ -68,9 +69,11 @@
             <div class="filters">
               <h4 class="filters__title">Статус</h4>
               <div class="filters__wrap">
-                <button class="filters__button active" type="button">Все</button>
-                <button class="filters__button" type="button">Активные</button>
-                <button class="filters__button" type="button">Завершенные</button>
+                <button class="filters__button active" type="button" data-filter="all">Все</button>
+                <button class="filters__button" type="button" data-filter="active">Активные</button>
+                <button class="filters__button" type="button" data-filter="completed">
+                  Завершенные
+                </button>
               </div>
             </div>
           </div>
