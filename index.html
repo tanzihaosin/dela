@@ -39,12 +39,13 @@
               <h3 class="new-task__title">Новая задача</h3>
               <form class="news-task__form">
                 <input
+                  id="todo-input"
                   class="news-task__input input"
                   type="text"
                   name="add-task"
                   placeholder="Например, оплатить интернет"
                 />
-                <button class="primary-button" type="button">
+                <button id="todo-button" class="primary-button" type="button">
                   <img class="primary-button__icon" src="./assets/svg/plus.svg" alt="Plus" />
                   <span class="primary-button__text">Добавить</span>
                 </button>
@@ -73,18 +74,21 @@
               </div>
             </div>
           </div>
-          <div class="tasks">
-            <h2 class="tasks__title">Список задач</h2>
-            <div class="task__item">
-              <div>
-                <input id="task" class="task__checkbox" type="checkbox" />
-                <label class="task__label" for="task" />
-              </div>
-              <p class="task__text">Оплатить интернет</p>
-              <button class="task__delete" type="button">
-                <img src="./assets/svg/trash.svg" alt="Удалить" />
-              </button>
-            </div>
+          <div class="todo">
+            <h2 class="todo__title">Список задач</h2>
+            <ul id="todo-list" class="todo__list"></ul>
+            <template id="todo-item">
+              <li class="todo__item">
+                <div>
+                  <input class="todo__item-checkbox" type="checkbox" />
+                  <label class="todo__item-label" />
+                </div>
+                <span class="todo__item-title"></span>
+                <button class="todo__item-delete" type="button">
+                  <img src="./assets/svg/trash.svg" alt="Удалить" />
+                </button>
+              </li>
+            </template>
           </div>
         </div>
       </section>
