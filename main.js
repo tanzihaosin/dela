@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const todoList = document.querySelector('#todo-list');
   const todoItem = document.querySelector('#todo-item');
   const todoInput = document.querySelector('#todo-input');
-  const todoButton = document.querySelector('#todo-button');
+  const todoForm = document.querySelector('#todo-form');
+  const searchForm = document.querySelector('#search-form');
 
   function createTodoItem(todo) {
     const li = todoItem.content.firstElementChild.cloneNode(true);
@@ -60,10 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
     todoInput.focus();
   }
 
-  todoButton.addEventListener('click', addTodoItem);
+  todoForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    addTodoItem();
+  });
 
-  todoInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') addTodoItem();
+  searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
   });
 
   tasks.forEach((todo) => todoList.append(createTodoItem(todo)));

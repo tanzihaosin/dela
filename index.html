@@ -37,7 +37,7 @@
           <div class="panel">
             <div class="new-task">
               <h3 class="new-task__title">Новая задача</h3>
-              <form class="news-task__form">
+              <form id="todo-form" class="news-task__form">
                 <input
                   id="todo-input"
                   class="news-task__input input"
@@ -45,7 +45,7 @@
                   name="add-task"
                   placeholder="Например, оплатить интернет"
                 />
-                <button id="todo-button" class="primary-button" type="button">
+                <button id="todo-button" class="primary-button" type="submit">
                   <img class="primary-button__icon" src="./assets/svg/plus.svg" alt="Plus" />
                   <span class="primary-button__text">Добавить</span>
                 </button>
@@ -53,7 +53,7 @@
             </div>
             <div class="search">
               <h4 class="search__title">Поиск</h4>
-              <form class="search__form">
+              <form id="search-form" class="search__form">
                 <button class="search__form-button" type="button">
                   <img class="search__form-button-icon" src="./assets/svg/search.svg" />
                 </button>
