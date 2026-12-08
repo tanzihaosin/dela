@@ -27,11 +27,11 @@
             <h2 class="heading__title">Мои задачи</h2>
             <p class="heading__description">Записывайте дела и отмечайте сделанное.</p>
           </div>
-          <div class="date">
+          <!-- <div class="date">
             <img class="date__icon" src="./assets/svg/calendar.svg" width="16" alt="Дата" />
             <span>Понедельник ·</span>
             <span>7 декабря</span>
-          </div>
+          </div> -->
         </div>
         <div class="grid">
           <div class="panel">
@@ -79,11 +79,11 @@
             <ul id="todo-list" class="todo__list"></ul>
             <template id="todo-item">
               <li class="todo__item">
-                <div>
+                <label class="todo__item-label">
                   <input class="todo__item-checkbox" type="checkbox" />
-                  <label class="todo__item-label" />
-                </div>
-                <span class="todo__item-title"></span>
+                  <span class="todo__item-checkbox-box"></span>
+                  <span class="todo__item-title"></span>
+                </label>
                 <button class="todo__item-delete" type="button">
                   <img src="./assets/svg/trash.svg" alt="Удалить" />
                 </button>
